@@ -4,7 +4,8 @@
 #include <string>
 #include "DecodeResult.h"
 #include "MorseDecoder.h"
-
+#include "MessageHistory.h"
+#include "ConsoleUtils.h"
 
 int main()
 {
@@ -15,9 +16,13 @@ int main()
     
     std::string Input;
     
+	//Make MessageHistory instance to store messages.
+	MessageHistory history;
+
     while (true)
     {
         std::cout << "Enter Morse Code to decode (or type 'exit' or 'quit' or 'q' to quit)" << std::endl;
+        ConsoleUtils::PrintLineBreak();
         // Get users input - check for steam errors and exit if there is an error reading input
         if (!std::getline(std::cin, Input))
         {
@@ -31,15 +36,32 @@ int main()
             break;
         }
 
+		//Show history if user enters 'history'
+        if(Input == "history" || Input == "show history" || Input == "History" || Input == "Show History")
+        {
+            ConsoleUtils::PrintHistory(history);
+            
+            continue;
+		}
+        // clear history. 
+        if(Input == "clear history" || Input == "clear" || Input == "Clear" || Input == "CLEAR" || Input == "Clear History")
+        {
+            history.ClearHistory();
+            ConsoleUtils::PrintLineBreak();
+            std::cout << "Message history cleared." << std::endl;
+            ConsoleUtils::PrintLineBreak();
+            continue;
+		}
+
         // Run the DecodeMessage function and store the result in a variable
         DecodeResult DecodedMessage = decoder.DecodeMessage(Input);
-    
+        
+		//Store the decoded message in the history
+		history.StoreMessage(DecodedMessage);
+
         // Print the decoded message to the console and report. 
-        std::cout << "Original Message: " << DecodedMessage.OriginalMessage << std::endl;
-        std::cout << "Decoded Message: " << DecodedMessage.DecodedMessage << std::endl;
-        std::cout << "Successful Tokens: " << DecodedMessage.SuccessfulTokens << std::endl;
-        std::cout << "Failed Tokens: " << DecodedMessage.FailedTokens << std::endl;
-        std::cout << "Status: " << decoder.StatusToString(DecodedMessage.GetStatus()) << std::endl << std::endl;
+        ConsoleUtils::PrintDecodeResult(DecodedMessage);
+        
     }
 
 

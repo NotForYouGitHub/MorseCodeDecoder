@@ -10,7 +10,7 @@ class MorseDecoder
 
 public:     
     DecodeResult DecodeMessage(const std::string& MorseCodeString) const;
-  //  const char* StatusToString(const DecodeStatus) const;
+  
 
 
 private:
