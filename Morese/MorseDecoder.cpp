@@ -43,27 +43,3 @@ std::optional<char> MorseDecoder::DecodeCharacter(const std::string& MorseCodeSt
         return it->second;
     }
 }
-
-/*
-//helper function to decode status enum as a string for printing. 
-const char* MorseDecoder::StatusToString(const DecodeStatus status) const
-{
-    switch (status)
-    {
-    case DecodeStatus::Success:
-        return "Decoding Successful";
-
-    case DecodeStatus::PartialSuccess:
-        return "Decoding Partially Successful";
-
-    case DecodeStatus::Failed:
-        return "Decoding Failed";
-
-    case DecodeStatus::EmptyInput:
-        return "Empty Input";
-
-    default:
-        return "Unknown Status";
-    }
-}
-*/
