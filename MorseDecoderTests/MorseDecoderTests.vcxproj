@@ -134,12 +134,12 @@
     <ClInclude Include="TestCase.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="TestCase.cpp" />
-  </ItemGroup>
-  <ItemGroup>
     <ProjectReference Include="..\MorseDecoderCore\MorseDecoderCore.vcxproj">
       <Project>{e627fc88-1aad-4c29-99a9-9ddf65050c5e}</Project>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="TestCase.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
