@@ -52,5 +52,8 @@
     <ClInclude Include="ConsoleUtils.h">
       <Filter>Source Files</Filter>
     </ClInclude>
+    <ClInclude Include="TestCase.h">
+      <Filter>Source Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>
