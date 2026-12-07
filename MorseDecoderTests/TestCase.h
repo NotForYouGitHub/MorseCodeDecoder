@@ -1,34 +1,65 @@
 #pragma once
-#include <vector>
-#include "MorseDecoder.h"
+
 #include "DecodeResult.h"
 #include <string>
-
-class TestCase
+struct TestCase
 {	
 	//Holds the test case EXPECTED RESULTS
 	DecodeResult ExpectedResult;
 	DecodeStatus ExpectedStatus;
 	std::string TestID;
 
+	TestCase(const DecodeResult& expectedResult, DecodeStatus expectedStatus, const std::string& ID)
+		: ExpectedResult(expectedResult), ExpectedStatus(expectedStatus), TestID(ID)
+	{
+	
+	}
+
 };
+
 //returning the result of a test case.
-class TestResult
+struct TestResult
 {
-	TestCase ExpectedResult;
-	DecodeStatus ActualStatus;
+	TestCase testCaseExpectedResult;
 	DecodeResult DecodedResult;
 
-	bool isDecodedMessageMatch();
+	bool IsDecodedMessageMatch() const
+	{
+		return testCaseExpectedResult.ExpectedResult.DecodedMessage == DecodedResult.DecodedMessage;
+	}
 
-	bool isOriginalMessageMatch();
-		
-	bool isSuccessfulTokensMatch();
+	bool IsOriginalMessageMatch() const
+	{
+		return testCaseExpectedResult.ExpectedResult.OriginalMessage == DecodedResult.OriginalMessage;
+	}
 
-	bool isFailedTokensMatch();
+	bool IsSuccessfulTokensMatch() const
+	{
+		return testCaseExpectedResult.ExpectedResult.SuccessfulTokens == DecodedResult.SuccessfulTokens;
+	}
+
+	bool IsFailedTokensMatch()const
+	{
+		return testCaseExpectedResult.ExpectedResult.FailedTokens == DecodedResult.FailedTokens;
+	}
+
+	bool IsStatusMatch() const
+	{
+		return testCaseExpectedResult.ExpectedStatus == DecodedResult.GetStatus();
+	}
+
+	bool HasPassed() const
+	{
+		return IsSuccessfulTokensMatch() && IsFailedTokensMatch() && IsDecodedMessageMatch() && IsOriginalMessageMatch() && IsStatusMatch();
+	}
+
+	TestResult(const TestCase& TCaseExpectedResult, const DecodeResult& liveDecodedResult)
+		: testCaseExpectedResult(TCaseExpectedResult), DecodedResult(liveDecodedResult)
+	{
 	
-	bool isStatusMatch();
-	
-	bool hasPassed(); // does test case match the test result. pass/fail
+	}
+
+
+
 
 };
