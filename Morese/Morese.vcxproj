@@ -136,6 +136,7 @@
   <ItemGroup>
     <ClInclude Include="ConsoleUtils.h" />
     <ClInclude Include="DecodeResult.h" />
+    <ClInclude Include="TestCase.h" />
     <ClInclude Include="MessageHistory.h" />
     <ClInclude Include="MorseDecoder.h" />
     <ClInclude Include="StatusUtils.h" />
