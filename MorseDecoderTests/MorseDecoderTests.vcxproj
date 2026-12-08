@@ -131,7 +131,8 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClInclude Include="TestCase.h" />
+    <ClInclude Include="TestMain.h" />
+    <ClInclude Include="TestRunner.h" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\MorseDecoderCore\MorseDecoderCore.vcxproj">
@@ -139,7 +140,8 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="TestCase.cpp" />
+    <ClCompile Include="TestMain.cpp" />
+    <ClCompile Include="TestRunner.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
