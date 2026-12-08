@@ -2,8 +2,13 @@
 
 #include "DecodeResult.h"
 #include <string>
+#include <vector>
+
+
+
+
 struct TestCase
-{	
+{
 	//Holds the test case EXPECTED RESULTS
 	DecodeResult ExpectedResult;
 	DecodeStatus ExpectedStatus;
@@ -12,7 +17,7 @@ struct TestCase
 	TestCase(const DecodeResult& expectedResult, DecodeStatus expectedStatus, const std::string& ID)
 		: ExpectedResult(expectedResult), ExpectedStatus(expectedStatus), TestID(ID)
 	{
-	
+
 	}
 
 };
@@ -56,10 +61,16 @@ struct TestResult
 	TestResult(const TestCase& TCaseExpectedResult, const DecodeResult& liveDecodedResult)
 		: testCaseExpectedResult(TCaseExpectedResult), DecodedResult(liveDecodedResult)
 	{
-	
+
 	}
-
-
-
-
 };
+
+
+/*
+std::vector<TestCase> testCases
+{
+singleCharacter(),
+
+
+}
+*/
