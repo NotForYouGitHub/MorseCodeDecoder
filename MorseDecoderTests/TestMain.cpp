@@ -18,7 +18,7 @@ int main()
 	tests.emplace_back(DecodeResult{ "","", 0, 0 }, DecodeStatus::EmptyInput, "EmptyInput");
 	tests.emplace_back(DecodeResult{ "   ", "", 0 ,0 }, DecodeStatus::EmptyInput, "WhitespaceInput");
 	tests.emplace_back(DecodeResult{ ".- / -...", "A B", 3, 0 }, DecodeStatus::Success, "WordSeparation");
-	
+
 
 	//std::vector<TestResult> results = TestRunner::RunTestSuite(tests);
 	std::vector<TestResult> results = std::move(TestRunner::RunTestSuite(tests));
@@ -33,6 +33,6 @@ int main()
 		{
 			std::cout << "[FAIL] " << result.testCaseExpectedResult.TestID << "\n";
 		}
-	
+
 	}
 }
