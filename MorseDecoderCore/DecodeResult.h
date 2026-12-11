@@ -35,5 +35,6 @@ struct DecodeResult
             return DecodeStatus::EmptyInput;
 		}
     }
+
 };
 

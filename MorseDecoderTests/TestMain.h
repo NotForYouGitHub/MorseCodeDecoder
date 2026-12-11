@@ -4,9 +4,6 @@
 #include <string>
 #include <vector>
 
-
-
-
 struct TestCase
 {
 	//Holds the test case EXPECTED RESULTS
@@ -64,13 +61,3 @@ struct TestResult
 
 	}
 };
-
-
-/*
-std::vector<TestCase> testCases
-{
-singleCharacter(),
-
-
-}
-*/
