@@ -6,7 +6,8 @@ DecodeResult MorseDecoder::DecodeMessage(const std::string& MorseCodeString) con
 {
     std::istringstream MorseStream(MorseCodeString);
    
-    DecodeResult reportResults;
+    DecodeResult reportResults; 
+    reportResults.OriginalMessage = MorseCodeString;
 
 
 	//Save the original message to the report results.

@@ -1,27 +1,38 @@
 #include "TestMain.h"
-#include "MorseDecoder.h"
+#include "TestRunner.h"
 #include <iostream>
+#include <vector>
 
 int main()
 {
-	//Make decoder inst.
-	MorseDecoder testDecoder;
-	//make testCase ground Truth. 
-	DecodeResult testCaseGroundTruth;
-	//Populate Ground Truth. 
-	testCaseGroundTruth.DecodedMessage = 'A';
-	testCaseGroundTruth.OriginalMessage = ".-";
-	testCaseGroundTruth.SuccessfulTokens = 1;
-	testCaseGroundTruth.FailedTokens = 0;
 
-	//Contrust Test. 
-	TestCase testCase(testCaseGroundTruth, DecodeStatus::Success, "Test_01");
+	//Construct Test cases. 
+	std::vector<TestCase> tests;
+	tests.reserve(8);
 
-	//Run Test
-	DecodeResult actualTestResult = testDecoder.DecodeMessage(testCase.ExpectedResult.OriginalMessage);
+	tests.emplace_back(DecodeResult{ ".-","A", 1, 0 }, DecodeStatus::Success, "SingleCharacter");
+	tests.emplace_back(DecodeResult{ "... --- ...", "SOS",3 ,0 }, DecodeStatus::Success, "MultipleCharacters");
+	tests.emplace_back(DecodeResult{ "-.-.--", "!", 1, 0 }, DecodeStatus::Success, "Punctuation");
+	tests.emplace_back(DecodeResult{ "XYZ","?", 0, 1 }, DecodeStatus::Failed, "InvalidToken");
+	tests.emplace_back(DecodeResult{ ".- XYZ","A?", 1, 1 }, DecodeStatus::PartialSuccess, "PartialSuccess");
+	tests.emplace_back(DecodeResult{ "","", 0, 0 }, DecodeStatus::EmptyInput, "EmptyInput");
+	tests.emplace_back(DecodeResult{ "   ", "", 0 ,0 }, DecodeStatus::EmptyInput, "WhitespaceInput");
+	tests.emplace_back(DecodeResult{ ".- / -...", "A B", 3, 0 }, DecodeStatus::Success, "WordSeparation");
+	
 
-	TestResult CurrentTestResult(testCase, actualTestResult);
+	//std::vector<TestResult> results = TestRunner::RunTestSuite(tests);
+	std::vector<TestResult> results = std::move(TestRunner::RunTestSuite(tests));
 
-
-
+	for (const TestResult& result : TestRunner::RunTestSuite(tests))
+	{
+		if (result.HasPassed())
+		{
+			std::cout << "[PASS] " << result.testCaseExpectedResult.TestID << "\n";
+		}
+		else
+		{
+			std::cout << "[FAIL] " << result.testCaseExpectedResult.TestID << "\n";
+		}
+	
+	}
 }
