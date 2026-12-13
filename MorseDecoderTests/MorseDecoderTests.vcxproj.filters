@@ -21,12 +21,18 @@
     <ClInclude Include="TestRunner.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="TestReporter.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="TestMain.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="TestRunner.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="TestReporter.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
