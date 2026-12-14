@@ -23,3 +23,14 @@ TestResult TestRunner::RunTest(const TestCase& test)
 	return CurrentTestResult;
 }
 
+
+unsigned int TestSummary::TestResults() const
+{
+	return PassedTests + FailedTests;
+}
+
+float TestSummary::GetSuccessRate() const
+{
+	const unsigned int totalTests = TestResults();
+	return totalTests > 0 ? (static_cast<float>(PassedTests) / totalTests) * 100.0f : 0.0f;
+}
