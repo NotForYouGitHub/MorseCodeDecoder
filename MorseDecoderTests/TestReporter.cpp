@@ -48,3 +48,37 @@ void TestReporter::PrintTestResult(const TestResult& result)
 		}
 	}
 }
+
+void TestReporter::PrintTestSummary(const TestSummary& summary)
+{
+
+	if (summary.TestResults() != 0) 
+	{
+		std::cout << "Total Number of Tests: " << summary.TestResults() << "\n";
+		std::cout << "Number of Passed Tests: " << summary.PassedTests << "\n";
+		std::cout << "Number of Failed Tests: " << summary.FailedTests << "\n";
+		std::cout << "Success Rate: " << summary.GetSuccessRate()<<"%" << "\n";
+		PrintLineBreak();
+
+		if (summary.FailedTests == 0 )
+		{
+			std::cout << "All Tests Passed." << "\n";
+			PrintLineBreak();
+		}
+		else
+		{
+			std::cout << "Some Tests Failed: Attention Needed. " << "\n";
+			PrintLineBreak();
+		}
+	}
+	else 
+	{
+		std::cout << "No Tests Present in Summary." << "\n";
+		PrintLineBreak();
+	}
+}
+
+void TestReporter::PrintLineBreak()
+{
+	std::cout << "------------------------" << std::endl;
+}

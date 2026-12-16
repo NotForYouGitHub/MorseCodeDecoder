@@ -24,10 +24,34 @@ TestResult TestRunner::RunTest(const TestCase& test)
 }
 
 
+
+TestSummary TestRunner::GenerateTestSummary(const std::vector<TestResult>& results)
+{
+	TestSummary out;
+
+	for (const TestResult& result : results)
+	{
+		if (result.HasPassed())
+		{
+			out.PassedTests++;
+		}
+		else
+		{
+			out.FailedTests++;
+		}
+	}
+	return out;
+}
+
+
+
+
 unsigned int TestSummary::TestResults() const
 {
 	return PassedTests + FailedTests;
 }
+
+
 
 float TestSummary::GetSuccessRate() const
 {

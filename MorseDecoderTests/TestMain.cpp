@@ -4,10 +4,9 @@
 
 int main()
 {
-	
-
 	//Construct Test cases. 
 	std::vector<TestCase> tests;
+
 	tests.reserve(8);
 
 	tests.emplace_back(DecodeResult{ ".-","A", 1, 0 }, DecodeStatus::Success, "SingleCharacter");
@@ -19,10 +18,17 @@ int main()
 	tests.emplace_back(DecodeResult{ "   ", "", 0 ,0 }, DecodeStatus::EmptyInput, "WhitespaceInput");
 	tests.emplace_back(DecodeResult{ ".- / -...", "A B", 3, 0 }, DecodeStatus::Success, "WordSeparation");
 
-	
-	for (const TestResult& result : TestRunner::RunTestSuite(tests))
+
+	const std::vector<TestResult> results = TestRunner::RunTestSuite(tests);
+
+	for (const TestResult& result : results)
 	{
 		TestReporter::PrintTestResult(result);
 	}
+
+	const TestSummary summary = TestRunner::GenerateTestSummary(results);
+	TestReporter::PrintTestSummary(summary);
+
+
 
 }
