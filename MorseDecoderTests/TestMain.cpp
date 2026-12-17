@@ -1,7 +1,7 @@
 #include "TestMain.h"
 #include "TestRunner.h"
 #include "TestReporter.h"
-
+#include <iostream>
 int main()
 {
 	//Construct Test cases. 
@@ -17,7 +17,7 @@ int main()
 	tests.emplace_back(DecodeResult{ "","", 0, 0 }, DecodeStatus::EmptyInput, "EmptyInput");
 	tests.emplace_back(DecodeResult{ "   ", "", 0 ,0 }, DecodeStatus::EmptyInput, "WhitespaceInput");
 	tests.emplace_back(DecodeResult{ ".- / -...", "A B", 3, 0 }, DecodeStatus::Success, "WordSeparation");
-
+	
 
 	const std::vector<TestResult> results = TestRunner::RunTestSuite(tests);
 
@@ -29,6 +29,23 @@ int main()
 	const TestSummary summary = TestRunner::GenerateTestSummary(results);
 	TestReporter::PrintTestSummary(summary);
 
+
+	if (summary.TestResults() == 0)
+	{
+		std::cout << "empty.";
+		return 2;
+	}
+	if (summary.FailedTests == 0)
+	{
+		std::cout << "sucess";
+		return 0;
+	}
+
+	std::cout << "partial failed";
+	return 1;
+
+		
+	
 
 
 }
